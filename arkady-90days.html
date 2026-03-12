@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>90 дней. Аркадий — от опыта к бизнесу</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f0e8;
+    --cream: #ede8da;
+    --accent: #c8442a;
+    --accent2: #2a5c8a;
+    --gold: #b8963e;
+    --muted: #7a7268;
+    --border: #d4cfc4;
+    --success: #2d6a4f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 300px;
+    min-width: 300px;
+    background: var(--ink);
+    color: var(--paper);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-header {
+    padding: 32px 28px 24px;
+    border-bottom: 1px solid rgba(245,240,232,0.1);
+  }
+
+  .sidebar-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .sidebar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--paper);
+  }
+
+  .sidebar-subtitle {
+    font-size: 12px;
+    color: rgba(245,240,232,0.5);
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  /* PROGRESS */
+  .progress-block {
+    padding: 20px 28px;
+    border-bottom: 1px solid rgba(245,240,232,0.1);
+  }
+
+  .progress-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 10px;
+  }
+
+  .progress-bar-wrap {
+    background: rgba(245,240,232,0.1);
+    border-radius: 2px;
+    height: 3px;
+    margin-bottom: 8px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .progress-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+  }
+
+  /* NAV */
+  .nav-section {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+  }
+
+  .nav-section-label {
+    padding: 12px 28px 6px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+    font-weight: 600;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 28px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+    text-decoration: none;
+    color: rgba(245,240,232,0.6);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .nav-item:hover {
+    color: var(--paper);
+    background: rgba(245,240,232,0.05);
+    border-left-color: rgba(245,240,232,0.2);
+  }
+
+  .nav-item.active {
+    color: var(--paper);
+    border-left-color: var(--gold);
+    background: rgba(184,150,62,0.1);
+  }
+
+  .nav-item.active .nav-num {
+    color: var(--gold);
+  }
+
+  .nav-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(245,240,232,0.3);
+    min-width: 24px;
+  }
+
+  .nav-tag {
+    margin-left: auto;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: rgba(200,68,42,0.3);
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .nav-tag.consulting { background: rgba(200,68,42,0.2); color: #e06b54; }
+  .nav-tag.club { background: rgba(42,92,138,0.2); color: #5b9fd4; }
+  .nav-tag.both { background: rgba(184,150,62,0.2); color: var(--gold); }
+
+  /* MAIN */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '90';
+    position: absolute;
+    right: -20px;
+    top: -40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 320px;
+    font-weight: 900;
+    color: rgba(245,240,232,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    max-width: 640px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.65);
+    max-width: 560px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+  }
+
+  .stat-item {}
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--paper);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(245,240,232,0.4);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  /* CONTENT AREA */
+  .content {
+    padding: 64px 72px;
+    max-width: 900px;
+  }
+
+  /* PAGE SECTIONS */
+  .page-section {
+    display: none;
+  }
+
+  .page-section.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* WEEK HEADER */
+  .week-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .week-num-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--border);
+    min-width: 80px;
+  }
+
+  .week-meta {}
+
+  .week-phase {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .week-phase.club { color: var(--accent2); }
+  .week-phase.both { color: var(--gold); }
+
+  .week-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .week-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+    max-width: 520px;
+  }
+
+  /* DUAL TRACK */
+  .dual-track {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .track-card {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .track-card-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .track-card-header.consulting { background: rgba(200,68,42,0.08); border-bottom: 2px solid var(--accent); }
+  .track-card-header.club { background: rgba(42,92,138,0.08); border-bottom: 2px solid var(--accent2); }
+
+  .track-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .track-dot.consulting { background: var(--accent); }
+  .track-dot.club { background: var(--accent2); }
+
+  .track-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .track-label.consulting { color: var(--accent); }
+  .track-label.club { color: var(--accent2); }
+
+  .track-card-body {
+    padding: 20px;
+  }
+
+  /* TASKS */
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .task-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    cursor: pointer;
+    padding: 12px 16px;
+    border-radius: 2px;
+    transition: background 0.15s;
+    border: 1px solid transparent;
+  }
+
+  .task-item:hover {
+    background: rgba(15,14,12,0.03);
+    border-color: var(--border);
+  }
+
+  .task-item.done {
+    opacity: 0.5;
+  }
+
+  .task-check {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    margin-top: 2px;
+    transition: all 0.15s;
+    background: white;
+  }
+
+  .task-item.done .task-check {
+    background: var(--success);
+    border-color: var(--success);
+  }
+
+  .task-check-inner {
+    display: none;
+    color: white;
+    font-size: 11px;
+  }
+
+  .task-item.done .task-check-inner {
+    display: block;
+  }
+
+  .task-text {
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .task-item.done .task-text {
+    text-decoration: line-through;
+  }
+
+  .task-badge {
+    font-size: 9px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 2px 6px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    margin-left: auto;
+    min-width: fit-content;
+  }
+
+  .task-badge.output { background: rgba(45,106,79,0.12); color: var(--success); }
+  .task-badge.content { background: rgba(184,150,62,0.12); color: var(--gold); }
+  .task-badge.research { background: rgba(122,114,104,0.12); color: var(--muted); }
+  .task-badge.launch { background: rgba(200,68,42,0.12); color: var(--accent); }
+
+  /* KEY RESULT */
+  .key-result {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    margin-top: 24px;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .key-result-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .key-result-text {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    margin-top: 40px;
+  }
+
+  .section-title:first-child { margin-top: 0; }
+
+  /* INFO BLOCK */
+  .info-block {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .info-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .info-block p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .info-block ul {
+    list-style: none;
+    margin-top: 12px;
+  }
+
+  .info-block ul li {
+    font-size: 14px;
+    color: var(--ink);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--cream);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+  }
+
+  .info-block ul li:last-child { border-bottom: none; }
+
+  .info-block ul li::before {
+    content: '→';
+    color: var(--gold);
+    font-size: 12px;
+    min-width: 16px;
+  }
+
+  /* PHASE OVERVIEW */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .phase-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .phase-card.p1::before { background: var(--accent); }
+  .phase-card.p2::before { background: var(--accent2); }
+  .phase-card.p3::before { background: var(--gold); }
+
+  .phase-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  .phase-card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .phase-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .phase-card-days {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .phase-card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* MOTTO */
+  .motto {
+    text-align: center;
+    padding: 64px 0;
+  }
+
+  .motto-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: 520px;
+    margin: 0 auto 20px;
+  }
+
+  .motto-attr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 24px;
+    padding: 16px 24px;
+    background: var(--cream);
+    border-radius: 2px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .legend-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-right: 8px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink);
+  }
+
+  /* RESPONSIVE - hide sidebar on small screens */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .hero { padding: 40px 28px; }
+    .hero-title { font-size: 32px; }
+    .hero::before { display: none; }
+    .content { padding: 32px 28px; }
+    .dual-track { grid-template-columns: 1fr; }
+    .phase-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+  }
+
+  /* SCROLLBAR */
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: rgba(245,240,232,0.2); }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">Методичка</div>
+    <div class="sidebar-title">От опыта к бизнесу</div>
+    <div class="sidebar-subtitle">Аркадий · 90-дневный план</div>
+  </div>
+
+  <div class="progress-block">
+    <div class="progress-label">Общий прогресс</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="globalProgress"></div>
+    </div>
+    <div class="progress-text" id="progressText">0 из 40 задач</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Старт</div>
+    <div class="nav-item active" onclick="showSection('overview')">
+      <span class="nav-num">00</span>
+      Обзор программы
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Фаза I · Дни 1–30</div>
+    <div class="nav-item" onclick="showSection('w1')">
+      <span class="nav-num">01</span>
+      Неделя 1 · Упаковка
+      <span class="nav-tag consulting">С</span>
+    </div>
+    <div class="nav-item" onclick="showSection('w2')">
+      <span class="nav-num">02</span>
+      Неделя 2 · Первый контент
+      <span class="nav-tag both">↔</span>
+    </div>
+    <div class="nav-item" onclick="showSection('w3')">
+      <span class="nav-num">03</span>
+      Неделя 3 · Клуб. Старт
+      <span class="nav-tag club">К</span>
+    </div>
+    <div class="nav-item" onclick="showSection('w4')">
+      <span class="nav-num">04</span>
+      Неделя 4 · Первые клиенты
+      <span class="nav-tag consulting">С</span>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Фаза II · Дни 31–60</div>
+    <div class="nav-item" onclick="showSection('w5')">
+      <span class="nav-num">05</span>
+      Неделя 5 · Воронка
+      <span class="nav-tag both">↔</span>
+    </div>
+    <div class="nav-item" onclick="showSection('w6')">
+      <span class="nav-num">06</span>
+      Неделя 6 · Клуб. Запуск
+      <span class="nav-tag club">К</span>
+    </div>
+    <div class="nav-item" onclick="showSection('w7')">
+      <span class="nav-num">07</span>
+      Неделя 7 · Ретейнеры
+      <span class="nav-tag consulting">С</span>
+    </div>
+    <div class="nav-item" onclick="showSection('w8')">
+      <span class="nav-num">08</span>
+      Неделя 8 · Контент-система
+      <span class="nav-tag both">↔</span>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Фаза III · Дни 61–90</div>
+    <div class="nav-item" onclick="showSection('w9')">
+      <span class="nav-num">09</span>
+      Неделя 9 · Масштаб
+      <span class="nav-tag both">↔</span>
+    </div>
+    <div class="nav-item" onclick="showSection('w10')">
+      <span class="nav-num">10</span>
+      Неделя 10 · Продукт
+      <span class="nav-tag club">К</span>
+    </div>
+    <div class="nav-item" onclick="showSection('w11')">
+      <span class="nav-num">11</span>
+      Неделя 11 · Система
+      <span class="nav-tag consulting">С</span>
+    </div>
+    <div class="nav-item" onclick="showSection('w12')">
+      <span class="nav-num">12</span>
+      Неделя 12 · Итог
+      <span class="nav-tag both">↔</span>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- OVERVIEW -->
+  <div id="overview" class="page-section active">
+
+    <div class="hero">
+      <div class="hero-tag">// Методичка · Версия 1.0</div>
+      <h1 class="hero-title">90 дней.<br>От опыта —<br>к <em>бизнесу.</em></h1>
+      <p class="hero-desc">
+        Пошаговый план запуска двух направлений параллельно: антикризисного консалтинга и закрытого клуба для предпринимателей. Без глянца. Только конкретные действия.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">90</div>
+          <div class="stat-label">дней</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2</div>
+          <div class="stat-label">направления</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">12</div>
+          <div class="stat-label">недель</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">40</div>
+          <div class="stat-label">ключевых задач</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="motto">
+        <div class="motto-quote">«Делай то, что можешь, с тем, что имеешь, там, где ты есть.»</div>
+        <div class="motto-attr">— Теодор Рузвельт / Урок №18</div>
+      </div>
+
+      <div class="section-title">Три фазы программы</div>
+      <div class="phase-grid">
+        <div class="phase-card p1" onclick="showSection('w1')">
+          <div class="phase-card-num">ФАЗА I</div>
+          <div class="phase-card-title">Фундамент и первые шаги</div>
+          <div class="phase-card-days">Дни 1–30 · Недели 1–4</div>
+          <div class="phase-card-desc">Упаковка экспертизы, первый контент, первые клиенты в консалтинг, анонс клуба.</div>
+        </div>
+        <div class="phase-card p2" onclick="showSection('w5')">
+          <div class="phase-card-num">ФАЗА II</div>
+          <div class="phase-card-title">Запуск и валидация</div>
+          <div class="phase-card-days">Дни 31–60 · Недели 5–8</div>
+          <div class="phase-card-desc">Воронка продаж, запуск первого потока клуба, закрытие 2–3 консалтинговых ретейнеров.</div>
+        </div>
+        <div class="phase-card p3" onclick="showSection('w9')">
+          <div class="phase-card-num">ФАЗА III</div>
+          <div class="phase-card-title">Система и масштаб</div>
+          <div class="phase-card-days">Дни 61–90 · Недели 9–12</div>
+          <div class="phase-card-desc">Построение системы, второй поток клуба, упаковка продукта, первые 500к–1 млн выручки.</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-label">Трек:</span>
+        <div class="legend-item">
+          <div class="track-dot consulting"></div>
+          <span>С — Консалтинг (Идея 1)</span>
+        </div>
+        <div class="legend-item">
+          <div class="track-dot club"></div>
+          <span>К — Клуб (Идея 2)</span>
+        </div>
+        <div class="legend-item" style="gap:4px">
+          <span style="color:var(--gold);font-size:12px">↔</span>
+          <span>Оба трека</span>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h3>Два трека. Одна стратегия.</h3>
+        <p>Консалтинг даёт деньги сразу — это твой кэш-флоу на первые 90 дней. Клуб строит актив на долгосрок — аудиторию, продукт, повторяемый доход.</p>
+        <p>Они питают друг друга: клиенты консалтинга становятся участниками клуба, клуб генерирует входящие заявки на консалтинг. Это не два бизнеса — это одна экосистема вокруг твоей экспертизы.</p>
+        <ul>
+          <li>Недельная нагрузка: 10–15 часов целенаправленной работы по плану</li>
+          <li>Каждая неделя заканчивается конкретным измеримым результатом</li>
+          <li>Чек задач кликабелен — отмечай прогресс прямо здесь</li>
+          <li>Если неделя провалилась — не откатывайся. Продолжай с текущей точки</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WEEK 1 -->
+  <div id="w1" class="page-section">
+    <div class="hero">
+      <div class="hero-tag">// Фаза I · Дни 1–7</div>
+      <h1 class="hero-title">Неделя 1.<br>Упаковка<br><em>экспертизы.</em></h1>
+      <p class="hero-desc">Прежде чем говорить с рынком — пойми, что именно ты продаёшь. Эта неделя целиком посвящена консалтинговому треку и формулировке твоего позиционирования.</p>
+    </div>
+    <div class="content">
+      <div class="week-header">
+        <div class="week-num-big">01</div>
+        <div class="week-meta">
+          <div class="week-phase">Трек: Консалтинг</div>
+          <div class="week-title">Кто ты и для кого</div>
+          <div class="week-desc">Нельзя продавать то, что не упаковано. Эта неделя — про формулировки, которые будут работать на тебя следующие 12 месяцев.</div>
+        </div>
+      </div>
+
+      <div class="dual-track">
+        <div class="track-card">
+          <div class="track-card-header consulting">
+            <div class="track-dot consulting"></div>
+            <div class="track-label consulting">Консалтинг</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list" id="tasks-w1-c">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Написать 1 страницу: «Кто мой идеальный клиент» — оборот, стадия, боль, триггер обращения</div>
+                <span class="task-badge output">Документ</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Сформулировать одну фразу-позиционирование: «Я помогаю [кому] сделать [что] за счёт [уникального опыта]»</div>
+                <span class="task-badge output">Формула</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Прописать 3 кейса из своей практики в формате: ситуация → ошибка → урок → как помог бы сейчас</div>
+                <span class="task-badge output">Кейсы</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Определить формат и стоимость: 1 сессия (диагностика) / ретейнер 3 мес / сопровождение сделки</div>
+                <span class="task-badge output">Прайс</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-card-header club" style="border-bottom-color: var(--accent2);">
+            <div class="track-dot club"></div>
+            <div class="track-label club">Клуб (подготовка)</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Выписать 10 имён предпринимателей из твоего окружения, кто пережил серьёзный факап</div>
+                <span class="task-badge research">Список</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Ответить письменно: «Почему именно я должен вести этот клуб?» — честно, без маркетинга</div>
+                <span class="task-badge output">Манифест</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Выбрать платформу для клуба: Telegram / Notion / Circle — и зарегистрировать пространство</div>
+                <span class="task-badge output">Инфра</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-result">
+        <div class="key-result-label">// Результат недели</div>
+        <div class="key-result-text">К концу недели 1 у тебя есть: упакованное позиционирование в одной фразе, 3 кейса, прайс-лист консалтинга и список из 10 потенциальных участников клуба. Это фундамент для всех следующих шагов.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div id="w2" class="page-section">
+    <div class="hero">
+      <div class="hero-tag">// Фаза I · Дни 8–14</div>
+      <h1 class="hero-title">Неделя 2.<br>Первый<br><em>голос.</em></h1>
+      <p class="hero-desc">Твои 55 уроков — это уже контент-план на год. Начинаем говорить вслух. Эта неделя запускает оба трека одновременно.</p>
+    </div>
+    <div class="content">
+      <div class="week-header">
+        <div class="week-num-big">02</div>
+        <div class="week-meta">
+          <div class="week-phase both">Трек: Оба</div>
+          <div class="week-title">Контент как первый продукт</div>
+          <div class="week-desc">Не нужен идеальный сайт и логотип. Нужен первый пост, который задаст вопрос рынку: «Это резонирует?»</div>
+        </div>
+      </div>
+
+      <div class="dual-track">
+        <div class="track-card">
+          <div class="track-card-header consulting">
+            <div class="track-dot consulting"></div>
+            <div class="track-label consulting">Консалтинг</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Написать пост-манифест в Telegram/VK: «Я потерял X млн, сделав это. Если ты чувствуешь похожее — давай поговорим»</div>
+                <span class="task-badge content">Пост</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Сделать 5 прямых личных сообщений предпринимателям из окружения — не продавать, а узнать что болит прямо сейчас</div>
+                <span class="task-badge launch">Outreach</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Провести 2–3 бесплатные 30-минутные диагностики. Цель: понять реальные боли, не продавать</div>
+                <span class="task-badge research">Касания</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-card-header club" style="border-bottom-color: var(--accent2);">
+            <div class="track-dot club"></div>
+            <div class="track-label club">Клуб</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Записать 15-минутный голосовой / видео — один жёсткий урок из практики. Без глянца. Опубликовать</div>
+                <span class="task-badge content">Видео</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">В конце контента задать вопрос: «Резонирует? Если проходил через похожее — напиши мне лично»</div>
+                <span class="task-badge launch">CTA</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Собрать список откликнувшихся — это первые кандидаты в клуб. Цель: 10+ человек</div>
+                <span class="task-badge output">База</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-result">
+        <div class="key-result-label">// Результат недели</div>
+        <div class="key-result-text">Первый публичный контент опубликован. Проведены первые 2–3 диагностики. Есть список 10+ человек, откликнувшихся на клубный контент. Рынок начинает тебя слышать.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div id="w3" class="page-section">
+    <div class="hero">
+      <div class="hero-tag">// Фаза I · Дни 15–21</div>
+      <h1 class="hero-title">Неделя 3.<br>Клуб:<br><em>структура.</em></h1>
+      <p class="hero-desc">Прежде чем открывать двери — пропиши правила дома. Эта неделя про архитектуру клуба: как он работает, что получают участники и сколько это стоит.</p>
+    </div>
+    <div class="content">
+      <div class="week-header">
+        <div class="week-num-big">03</div>
+        <div class="week-meta">
+          <div class="week-phase club">Трек: Клуб</div>
+          <div class="week-title">Архитектура закрытого сообщества</div>
+          <div class="week-desc">Клуб без структуры — это просто чат. Нужна система: ритм, правила, ценность, которую участник получает каждую неделю.</div>
+        </div>
+      </div>
+
+      <div class="dual-track">
+        <div class="track-card">
+          <div class="track-card-header club" style="border-bottom-color: var(--accent2);">
+            <div class="track-dot club"></div>
+            <div class="track-label club">Клуб — структура</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Прописать «Конституцию клуба»: ценности, правила, кого не берём, формат и ритм встреч</div>
+                <span class="task-badge output">Документ</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Определить месячную стоимость: стартовая цена для первых 10 участников (со скидкой «за смелость»)</div>
+                <span class="task-badge output">Прайс</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Написать программу первого месяца: 4 еженедельных созвона — темы, формат, кто ведёт</div>
+                <span class="task-badge output">Программа</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Написать 5–7 людям из списка кандидатов: «Я собираю закрытую группу. Расскажу подробнее — 20 минут?»</div>
+                <span class="task-badge launch">Outreach</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-card-header consulting">
+            <div class="track-dot consulting"></div>
+            <div class="track-label consulting">Консалтинг — продолжение</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Опубликовать 2-й пост — разбор конкретной ошибки из практики с цифрами. Не абстрактно</div>
+                <span class="task-badge content">Пост</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Провести ещё 3 диагностики. После каждой — зафиксировать: что болит, какие слова использует клиент</div>
+                <span class="task-badge research">Касания</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-result">
+        <div class="key-result-label">// Результат недели</div>
+        <div class="key-result-text">Клуб имеет структуру на бумаге: правила, программу, цену. Проведены переговоры с 5–7 первыми кандидатами. Итого 5–6 диагностик проведено по консалтингу.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div id="w4" class="page-section">
+    <div class="hero">
+      <div class="hero-tag">// Фаза I · Дни 22–30</div>
+      <h1 class="hero-title">Неделя 4.<br>Первые<br><em>деньги.</em></h1>
+      <p class="hero-desc">Конец первого месяца. Цель — первая оплата. Не важно какая. Важно — сломать психологический барьер и получить первый рыночный сигнал.</p>
+    </div>
+    <div class="content">
+      <div class="week-header">
+        <div class="week-num-big">04</div>
+        <div class="week-meta">
+          <div class="week-phase">Трек: Консалтинг</div>
+          <div class="week-title">Первая сделка — любой ценой</div>
+          <div class="week-desc">Первый платящий клиент важнее идеального оффера. Он даст кейс, обратную связь и уверенность.</div>
+        </div>
+      </div>
+
+      <div class="dual-track">
+        <div class="track-card">
+          <div class="track-card-header consulting">
+            <div class="track-dot consulting"></div>
+            <div class="track-label consulting">Консалтинг — закрытие</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Вернуться к 2–3 самым «тёплым» после диагностик — предложить конкретный формат работы с ценой и сроками</div>
+                <span class="task-badge launch">Оффер</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Подготовить простой договор на 1 страницу — без юридической воды, но с чёткими ожиданиями сторон</div>
+                <span class="task-badge output">Договор</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Закрыть первого клиента в консалтинг (цель: 1 ретейнер или 2 разовые сессии)</div>
+                <span class="task-badge launch">ЗАКРЫТЬ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-card-header club" style="border-bottom-color: var(--accent2);">
+            <div class="track-dot club"></div>
+            <div class="track-label club">Клуб — предзапуск</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Провести бесплатный групповой созвон-знакомство на 60 мин для 8–12 кандидатов в клуб</div>
+                <span class="task-badge launch">Созвон</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">После созвона — написать каждому: «Что понравилось? Готов вступить?» Собрать первые 5 заявок</div>
+                <span class="task-badge launch">Продажа</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Написать 3-й пост — анонс клуба с чётким описанием: кому, что дает, сколько стоит, как попасть</div>
+                <span class="task-badge content">Анонс</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-result">
+        <div class="key-result-label">// Результат месяца 1</div>
+        <div class="key-result-text">К 30-му дню: 1 клиент в консалтинге (оплачено), 5+ заявок на клуб, 3 публикации с реакцией рынка. Первые деньги получены. Валидация начата.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 5 -->
+  <div id="w5" class="page-section">
+    <div class="hero">
+      <div class="hero-tag">// Фаза II · Дни 31–37</div>
+      <h1 class="hero-title">Неделя 5.<br>Строим<br><em>воронку.</em></h1>
+      <p class="hero-desc">Фаза I дала первые данные. Теперь строим повторяемую систему — чтобы клиенты приходили не по знакомству, а по контенту.</p>
+    </div>
+    <div class="content">
+      <div class="week-header">
+        <div class="week-num-big">05</div>
+        <div class="week-meta">
+          <div class="week-phase both">Трек: Оба</div>
+          <div class="week-title">От ручного к системному</div>
+          <div class="week-desc">Воронка — это не Bitrix и не CRM. Это простой путь: человек видит контент → пишет тебе → получает диагностику → становится клиентом.</div>
+        </div>
+      </div>
+
+      <div class="dual-track">
+        <div class="track-card">
+          <div class="track-card-header consulting">
+            <div class="track-dot consulting"></div>
+            <div class="track-label consulting">Консалтинг — воронка</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Описать путь клиента: от первого касания до оплаты — каждый шаг и переход</div>
+                <span class="task-badge output">Схема</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Создать лид-магнит: PDF «7 красных флагов, которые я игнорировал перед потерей 50 млн» (на базе своих уроков)</div>
+                <span class="task-badge output">PDF</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Настроить простую анкету для диагностики (Google Form) — 5 вопросов, чтобы приходили уже «тёплые»</div>
+                <span class="task-badge output">Анкета</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-card-header club" style="border-bottom-color: var(--accent2);">
+            <div class="track-dot club"></div>
+            <div class="track-label club">Клуб — воронка</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Написать «Лендинг в Notion»: что такое клуб, кому, программа, цена, как вступить</div>
+                <span class="task-badge output">Страница</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Сделать анкету вступления: 5 вопросов для фильтра (не берём всех подряд — только «своих»)</div>
+                <span class="task-badge output">Фильтр</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Опубликовать 4-й пост — «Почему я создаю этот клуб» — личная, уязвимая история без инфоцыганщины</div>
+                <span class="task-badge content">История</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-result">
+        <div class="key-result-label">// Результат недели</div>
+        <div class="key-result-text">Обе воронки описаны и частично выстроены. Лид-магнит готов. Страница клуба в Notion опубликована. Весь трафик теперь есть куда вести.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 6 -->
+  <div id="w6" class="page-section">
+    <div class="hero">
+      <div class="hero-tag">// Фаза II · Дни 38–44</div>
+      <h1 class="hero-title">Неделя 6.<br>Клуб:<br><em>запуск.</em></h1>
+      <p class="hero-desc">Момент истины. Открываем двери. Первый поток — не идеальный, но живой. Именно здесь ты узнаешь, работает ли идея на практике.</p>
+    </div>
+    <div class="content">
+      <div class="week-header">
+        <div class="week-num-big">06</div>
+        <div class="week-meta">
+          <div class="week-phase club">Трек: Клуб</div>
+          <div class="week-title">Первый поток — открытие</div>
+          <div class="week-desc">Цель: набрать 8–12 участников первого потока. Не 30. Восемь настоящих — лучше тридцати случайных.</div>
+        </div>
+      </div>
+
+      <div class="dual-track">
+        <div class="track-card">
+          <div class="track-card-header club" style="border-bottom-color: var(--accent2);">
+            <div class="track-dot club"></div>
+            <div class="track-label club">Клуб — запуск</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Сделать личный звонок каждому из 10+ кандидатов — 15 мин, без скриптов, живой разговор</div>
+                <span class="task-badge launch">Звонки</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Собрать первые 8 оплат. Принять деньги любым удобным способом (переводом — нормально)</div>
+                <span class="task-badge launch">ОПЛАТА</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Провести установочную встречу первого потока: знакомство, ожидания, правила, первый честный разговор</div>
+                <span class="task-badge launch">Старт</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Провести первый тематический созвон (тема из твоих уроков — выбери самый резонансный)</div>
+                <span class="task-badge content">Созвон №1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-card-header consulting">
+            <div class="track-dot consulting"></div>
+            <div class="track-label consulting">Консалтинг — рост</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Опубликовать 5-й пост — глубокий разбор одного антипаттерна (партнёрства, инвестиции, масштаб)</div>
+                <span class="task-badge content">Пост</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Провести 3 новые диагностики по входящим заявкам из контента. Закрыть 1–2 в работу</div>
+                <span class="task-badge launch">Продажа</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-result">
+        <div class="key-result-label">// Результат недели</div>
+        <div class="key-result-text">Клуб запущен: 8+ участников, первый созвон проведён. В консалтинге: 2–3 клиента. Суммарная выручка к этому моменту: 200–400 тыс ₽.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 7 -->
+  <div id="w7" class="page-section">
+    <div class="hero">
+      <div class="hero-tag">// Фаза II · Дни 45–51</div>
+      <h1 class="hero-title">Неделя 7.<br>Ретейнеры<br><em>и ритм.</em></h1>
+      <p class="hero-desc">Разовые продажи — это стресс. Ретейнеры — это предсказуемость. Эта неделя про то, как перевести клиентов на долгосрочный формат.</p>
+    </div>
+    <div class="content">
+      <div class="week-header">
+        <div class="week-num-big">07</div>
+        <div class="week-meta">
+          <div class="week-phase">Трек: Консалтинг</div>
+          <div class="week-title">Превращаем клиентов в постоянных</div>
+          <div class="week-desc">Один ретейнер на 150 тыс/мес лучше трёх разовых сессий по 25 тыс. Это твоя база, от которой можно строить дальше.</div>
+        </div>
+      </div>
+
+      <div class="dual-track">
+        <div class="track-card">
+          <div class="track-card-header consulting">
+            <div class="track-dot consulting"></div>
+            <div class="track-label consulting">Консалтинг — удержание</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Сформулировать предложение ретейнера: что входит, ритм встреч, что меняется за 90 дней, цена</div>
+                <span class="task-badge output">Оффер</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Предложить переход на ретейнер текущим клиентам после разовых сессий — без давления, через ценность</div>
+                <span class="task-badge launch">Апселл</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Установить личный лимит: не более 4–5 клиентов одновременно — чтобы качество не просело</div>
+                <span class="task-badge output">Правило</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-card-header club" style="border-bottom-color: var(--accent2);">
+            <div class="track-dot club"></div>
+            <div class="track-label club">Клуб — второй созвон</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Провести 2-й тематический созвон клуба. После — собрать обратную связь: что было ценным</div>
+                <span class="task-badge content">Созвон №2</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Внедрить в клуб «горячее кресло»: один участник разбирает свою ситуацию перед группой — 30 мин</div>
+                <span class="task-badge content">Формат</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-result">
+        <div class="key-result-label">// Результат недели</div>
+        <div class="key-result-text">Минимум 1 клиент переведён на ретейнер. В клубе введён формат «горячего кресла» — участники чувствуют реальную ценность. Предсказуемый доход начинает формироваться.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 8 -->
+  <div id="w8" class="page-section">
+    <div class="hero">
+      <div class="hero-tag">// Фаза II · Дни 52–60</div>
+      <h1 class="hero-title">Неделя 8.<br>Контент-<br><em>система.</em></h1>
+      <p class="hero-desc">К этому моменту опубликовано 5 постов вручную. Пора превратить это в систему — контент без выгорания.</p>
+    </div>
+    <div class="content">
+      <div class="week-header">
+        <div class="week-num-big">08</div>
+        <div class="week-meta">
+          <div class="week-phase both">Трек: Оба</div>
+          <div class="week-title">Контент без выгорания</div>
+          <div class="week-desc">Твои 55 уроков — это 55 постов. Один урок = один пост = один касание с рынком. Нужна только система, а не вдохновение.</div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h3>Система «55 уроков — 55 постов»</h3>
+        <p>Каждый из твоих уроков превращается в пост по формуле: ситуация → ошибка → цена ошибки → урок → вопрос к читателю. Это 55 недель контента без придумывания тем.</p>
+        <ul>
+          <li>1 урок = 1 пост (400–700 слов)</li>
+          <li>Публикация: 2 раза в неделю = 26 постов за квартал</li>
+          <li>Лучшие посты → видео или голосовой = контент для клуба</li>
+          <li>Серия постов → лид-магнит или мини-курс</li>
+        </ul>
+      </div>
+
+      <div class="dual-track">
+        <div class="track-card">
+          <div class="track-card-header consulting">
+            <div class="track-dot consulting"></div>
+            <div class="track-label consulting">Контент — план</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Составить контент-план на 4 недели вперёд: темы, форматы, платформы</div>
+                <span class="task-badge output">План</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Написать пакетом 4 поста сразу (метод «батчинга») — один раз в неделю, не каждый день</div>
+                <span class="task-badge content">Батч</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-card-header club" style="border-bottom-color: var(--accent2);">
+            <div class="track-dot club"></div>
+            <div class="track-label club">Клуб — середина потока</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Провести 3-й и 4-й созвоны клуба. Попросить участников написать 2–3 предложения о ценности для себя</div>
+                <span class="task-badge content">Отзывы</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Начать сбор заявок на 2-й поток клуба — анонсировать текущим участникам, попросить рекомендации</div>
+                <span class="task-badge launch">Поток 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-result">
+        <div class="key-result-label">// Результат месяца 2</div>
+        <div class="key-result-text">К 60-му дню: контент-система построена, первый поток клуба завершён, 2–3 ретейнера в консалтинге, суммарная выручка: 400–700 тыс ₽. Первые отзывы собраны.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 9 -->
+  <div id="w9" class="page-section">
+    <div class="hero">
+      <div class="hero-tag">// Фаза III · Дни 61–67</div>
+      <h1 class="hero-title">Неделя 9.<br>Анализ<br><em>и рост.</em></h1>
+      <p class="hero-desc">60 дней позади. Пора остановиться и честно посмотреть на цифры — что работает, что нет, куда идти дальше.</p>
+    </div>
+    <div class="content">
+      <div class="week-header">
+        <div class="week-num-big">09</div>
+        <div class="week-meta">
+          <div class="week-phase both">Трек: Оба</div>
+          <div class="week-title">Ретроспектива 60 дней</div>
+          <div class="week-desc">Предприниматель без рефлексии повторяет ошибки. Это твой личный трекер — честный разбор первых двух месяцев.</div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h3>Вопросы для ретроспективы</h3>
+        <ul>
+          <li>Сколько клиентов прошло через диагностику? Конверсия в оплату?</li>
+          <li>Какой контент дал больше всего входящих?</li>
+          <li>Какие участники клуба наиболее вовлечены? Почему?</li>
+          <li>От чего нужно отказаться, чтобы сфокусироваться?</li>
+          <li>Где я нарушил свои же уроки из «55 факапов»?</li>
+        </ul>
+      </div>
+
+      <div class="dual-track">
+        <div class="track-card">
+          <div class="track-card-header consulting">
+            <div class="track-dot consulting"></div>
+            <div class="track-label consulting">Консалтинг — масштаб</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Поднять цену на ретейнер: если всё занято — это сигнал, что ты дёшево стоишь</div>
+                <span class="task-badge output">Цена ↑</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Записать первое видео-интервью с клиентом: кейс до/после. Это лучшие продажи без продаж</div>
+                <span class="task-badge content">Кейс</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-card-header club" style="border-bottom-color: var(--accent2);">
+            <div class="track-dot club"></div>
+            <div class="track-label club">Клуб — 2-й поток</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Объявить набор во 2-й поток клуба с увеличенной ценой (прайс растёт с каждым потоком)</div>
+                <span class="task-badge launch">Набор</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Добавить формат «приглашённый эксперт» — практик из реального бизнеса раз в месяц</div>
+                <span class="task-badge content">Эксперт</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-result">
+        <div class="key-result-label">// Результат недели</div>
+        <div class="key-result-text">Ретроспектива проведена письменно. Цена на консалтинг пересмотрена. Набор во 2-й поток объявлен. Первый видео-кейс записан.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 10 -->
+  <div id="w10" class="page-section">
+    <div class="hero">
+      <div class="hero-tag">// Фаза III · Дни 68–74</div>
+      <h1 class="hero-title">Неделя 10.<br>Первый<br><em>продукт.</em></h1>
+      <p class="hero-desc">Твоё время конечно. Продукт масштабируется без тебя. Эта неделя — про упаковку опыта в форму, которая продаётся асинхронно.</p>
+    </div>
+    <div class="content">
+      <div class="week-header">
+        <div class="week-num-big">10</div>
+        <div class="week-meta">
+          <div class="week-phase club">Трек: Клуб/Продукт</div>
+          <div class="week-title">От живой работы к продукту</div>
+          <div class="week-desc">Не нужно сразу делать большой курс. Мини-продукт из 3–5 уроков + воркбук — это уже продукт, который можно продавать.</div>
+        </div>
+      </div>
+
+      <div class="dual-track">
+        <div class="track-card">
+          <div class="track-card-header club" style="border-bottom-color: var(--accent2);">
+            <div class="track-dot club"></div>
+            <div class="track-label club">Продукт — создание</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Выбрать тему мини-продукта: «Как выйти из кризиса в бизнесе: 5 шагов» — на базе самых частых болей клиентов</div>
+                <span class="task-badge output">Тема</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Записать 3–5 видеоуроков по 20–30 минут. Без студии. Просто экран + микрофон + Google Slides</div>
+                <span class="task-badge content">Видео</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Сделать воркбук (PDF): упражнения и шаблоны к каждому уроку</div>
+                <span class="task-badge output">PDF</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Разместить на Getcourse / Notion / Boosty. Установить цену 3–7 тыс ₽. Анонсировать подписчикам</div>
+                <span class="task-badge launch">Запуск</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-card-header consulting">
+            <div class="track-dot consulting"></div>
+            <div class="track-label consulting">Консалтинг — реферальная</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Попросить каждого клиента: «Есть ли в твоём окружении кто-то, кому это может быть полезно?»</div>
+                <span class="task-badge launch">Рефералы</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Ввести реферальный бонус: 1 месяц бесплатно за каждого приведённого клиента, который оплатил</div>
+                <span class="task-badge output">Бонус</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-result">
+        <div class="key-result-label">// Результат недели</div>
+        <div class="key-result-text">Первый мини-продукт создан и опубликован. Реферальная программа запущена. Появился доход, не зависящий от твоего личного времени.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 11 -->
+  <div id="w11" class="page-section">
+    <div class="hero">
+      <div class="hero-tag">// Фаза III · Дни 75–81</div>
+      <h1 class="hero-title">Неделя 11.<br>Система<br><em>и команда.</em></h1>
+      <p class="hero-desc">Всё что ты делал сам — начинаем делегировать. Один ассистент на удалёнке способен освободить тебе 10 часов в неделю.</p>
+    </div>
+    <div class="content">
+      <div class="week-header">
+        <div class="week-num-big">11</div>
+        <div class="week-meta">
+          <div class="week-phase">Трек: Консалтинг</div>
+          <div class="week-title">Первое делегирование</div>
+          <div class="week-desc">Делегируй не то, что сложно — а то, что не требует именно тебя. Административное, технические задачи, публикации.</div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <h3>Что делегировать на старте</h3>
+        <ul>
+          <li>Публикация готовых постов по контент-плану</li>
+          <li>Ответы на первичные входящие заявки (по скрипту)</li>
+          <li>Техническая настройка платформы клуба и рассылок</li>
+          <li>Монтаж видео для клуба и мини-продукта</li>
+          <li>Ведение таблицы с клиентами, дедлайнами, задачами</li>
+        </ul>
+      </div>
+
+      <div class="dual-track">
+        <div class="track-card">
+          <div class="track-card-header consulting">
+            <div class="track-dot consulting"></div>
+            <div class="track-label consulting">Система — операционка</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Нанять виртуального ассистента (Kwork / HeadHunter / ВКонтакте): 20 часов в месяц для начала</div>
+                <span class="task-badge output">Найм</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Написать SOPs (инструкции) на 3 повторяющихся задачи — 1 страница с шагами и примерами</div>
+                <span class="task-badge output">SOP</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Настроить Notion-дашборд: клиенты, статус, дата следующей встречи, платежи</div>
+                <span class="task-badge output">CRM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-card-header club" style="border-bottom-color: var(--accent2);">
+            <div class="track-dot club"></div>
+            <div class="track-label club">Клуб — 2-й поток</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Запустить 2-й поток клуба: установочная встреча, цель 10–15 участников</div>
+                <span class="task-badge launch">Старт 2</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Попросить участников 1-го потока написать рекомендацию — и разместить с их разрешения</div>
+                <span class="task-badge content">Отзывы</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-result">
+        <div class="key-result-label">// Результат недели</div>
+        <div class="key-result-text">Нанят ассистент. Написаны первые SOPs. Notion-дашборд работает. Второй поток клуба запущен. Система начинает работать без твоего присутствия в каждой задаче.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 12 -->
+  <div id="w12" class="page-section">
+    <div class="hero">
+      <div class="hero-tag">// Фаза III · Дни 82–90</div>
+      <h1 class="hero-title">Неделя 12.<br>90 дней.<br><em>Итог.</em></h1>
+      <p class="hero-desc">Финальная неделя. Не финиш — точка отсчёта. Смотришь на цифры, делаешь выводы и ставишь цели на следующие 90 дней.</p>
+    </div>
+    <div class="content">
+      <div class="week-header">
+        <div class="week-num-big">12</div>
+        <div class="week-meta">
+          <div class="week-phase both">Трек: Оба</div>
+          <div class="week-title">Ретроспектива и следующий цикл</div>
+          <div class="week-desc">90 дней — это не марафон. Это первый круг. Теперь у тебя есть данные, чтобы бежать следующий круг умнее.</div>
+        </div>
+      </div>
+
+      <div class="dual-track">
+        <div class="track-card">
+          <div class="track-card-header consulting">
+            <div class="track-dot consulting"></div>
+            <div class="track-label consulting">Итоги — цифры</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Посчитать итоговую выручку за 90 дней по каждому направлению раздельно</div>
+                <span class="task-badge output">Финансы</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Посчитать конверсии: касание → диагностика → оплата по консалтингу и клубу</div>
+                <span class="task-badge research">Метрики</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Написать «Отчёт себе»: что сделал, что сработало, что нет, что удивило, от чего откажусь</div>
+                <span class="task-badge output">Рефлексия</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <div class="track-card-header club" style="border-bottom-color: var(--accent2);">
+            <div class="track-dot club"></div>
+            <div class="track-label club">Следующий цикл</div>
+          </div>
+          <div class="track-card-body">
+            <div class="task-list">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Поставить 3 цели на следующие 90 дней — конкретно и измеримо. Вывесить перед глазами</div>
+                <span class="task-badge output">Цели</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check"><span class="task-check-inner">✓</span></div>
+                <div class="task-text">Отметить этот момент. Ты прошёл 90 дней. Это не мало.</div>
+                <span class="task-badge both">🥃</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-result">
+        <div class="key-result-label">// Целевой результат 90 дней</div>
+        <div class="key-result-text">Консалтинг: 3–5 клиентов, из них 2+ на ретейнере. Клуб: 2 потока, 15–25 участников суммарно. Продукт: 1 мини-курс запущен. Выручка: 500 тыс – 1,2 млн ₽. Главное: система построена и работает без твоего присутствия в каждой задаче.</div>
+      </div>
+
+      <div class="motto" style="padding-top: 48px;">
+        <div class="motto-quote">«Провал можно перевернуть в успех, если начать к нему относиться по-другому.»</div>
+        <div class="motto-attr">— Урок №55</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => {
+      if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(id)) {
+        n.classList.add('active');
+      }
+    });
+    document.querySelector('.main').scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleTask(el) {
+    el.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.task-item');
+    const done = document.querySelectorAll('.task-item.done');
+    const pct = all.length > 0 ? Math.round((done.length / all.length) * 100) : 0;
+    document.getElementById('globalProgress').style.width = pct + '%';
+    document.getElementById('progressText').textContent = done.length + ' из ' + all.length + ' задач';
+  }
+
+  updateProgress();
+</script>
+
+</body>
+</html>
